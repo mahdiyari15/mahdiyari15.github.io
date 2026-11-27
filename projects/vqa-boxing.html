@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual Evidence Boxing · M. Yaribaran</title>
+  <meta name="description" content="A question-conditioned grounding module on a frozen CLIP ViT-B/16 boxes the evidence for a question, and the boxed image is given to Qwen2.5-VL-3B. Drawing boxes turned out to hurt text-reading questions.">
+  <meta property="og:title" content="Question-conditioned visual evidence boxing for VQA">
+  <meta property="og:description" content="What happens when you draw the evidence box for a vision-language model.">
+  <meta property="og:image" content="../assets/media/vqa-sample-2.png">
+  <meta name="theme-color" content="#0d0f14">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
+  <style>
+    .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .8rem; }
+    .samples img { width: 100%; aspect-ratio: 1; background: #fff; border-radius: var(--radius-sm); }
+    .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .8rem; color: var(--muted); margin-top: .6rem; }
+    .legend i { display: inline-block; width: .9rem; height: .9rem; border: 3px solid; border-radius: 2px; vertical-align: -2px; margin-right: .35rem; }
+    .bars { display: grid; gap: .55rem; margin: 1rem 0 .4rem; }
+    .bar { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3.6rem; align-items: center; gap: .7rem; font-size: .86rem; }
+    .bar .track { height: .75rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+    .bar .fill { height: 100%; border-radius: 999px; background: var(--muted); }
+    .bar.best .fill { background: var(--accent-2); }
+    .bar .pct { font-family: var(--font-mono); font-size: .8rem; text-align: right; }
+    .bar-group + .bar-group { margin-top: 1.2rem; }
+    .bar-group h4 { font-size: .95rem; margin-bottom: .2rem; }
+    @media (max-width: 520px) { .bar { grid-template-columns: 6.8rem minmax(0, 1fr) 3.3rem; font-size: .8rem; } }
+  </style>
+</head>
+<body data-page="project">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">MY</span>M. Yaribaran</a>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../projects.html" class="current">Projects</a>
+        <a href="../cv.html">CV</a>
+        <a href="../teaching.html">Teaching</a>
+      </div>
+      <div class="nav-tools">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light / dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="p-hero">
+      <div class="p-hero-inner">
+        <div>
+          <p class="crumbs"><a href="../projects.html">Projects</a><span>/</span>Vision-language</p>
+          <p class="kicker">Research task<span class="sep">/</span>2026</p>
+          <h1 class="kinetic">Visual evidence boxing for VQA</h1>
+          <p class="lead">Can you help a vision-language model by drawing a box around the part of the image a question is about? I built a small grounding module on a frozen CLIP model to find that evidence, and then measured what the box does downstream. The honest answer: the box mostly gets in the way, especially when the model has to read text.</p>
+          <div class="btn-row">
+            <a class="primary" href="https://github.com/mahdiyari15/visual-evidence-boxing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/></svg>Code</a>
+            <a href="https://github.com/mahdiyari15/visual-evidence-boxing/blob/main/report/Report.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 2.8h8.5L19 7.3V21.2H6zM14 3v5h5M9 12.5h7M9 16h7"/></svg>Report</a>
+          </div>
+          <dl class="meta-grid">
+            <div><dt>Backbone</dt><dd>CLIP ViT-B/16, fully frozen</dd></div>
+            <div><dt>Downstream model</dt><dd>Qwen2.5-VL-3B-Instruct</dd></div>
+            <div><dt>Data</dt><dd>Synthetic 224 × 224 shape scenes</dd></div>
+            <div><dt>Type</dt><dd>Individual lab research task</dd></div>
+          </dl>
+        </div>
+        <figure class="cover">
+          <div class="frame plain">
+            <svg viewBox="0 0 480 270" role="img" aria-label="Pipeline: image and question go into a frozen CLIP encoder and a trainable cross-attention head, which predicts a relevance map and a box; the boxed image and the question go to Qwen2.5-VL, which answers.">
+              <rect class="ill-bg" width="480" height="270"/>
+              <g font-family="IBM Plex Mono, monospace" font-size="11">
+                <rect x="20" y="40" width="96" height="70" rx="8" fill="none" class="ill-line" stroke-width="1.4"/>
+                <circle cx="50" cy="66" r="12" class="ill-teal" opacity=".85"/><rect x="70" y="74" width="28" height="24" rx="3" class="ill-acc" opacity=".8"/>
+                <text x="68" y="128" text-anchor="middle" class="ill-muted">image</text>
+                <rect x="20" y="150" width="96" height="40" rx="8" fill="none" class="ill-line" stroke-width="1.4"/>
+                <text x="68" y="174" text-anchor="middle" class="ill-fg">question</text>
+                <path d="M118 76h34M118 170h34" class="ill-acc-s" stroke-width="1.5" fill="none"/>
+                <rect x="154" y="40" width="120" height="70" rx="8" class="ill-teal" opacity=".14"/>
+                <text x="214" y="70" text-anchor="middle" class="ill-fg">CLIP ViT-B/16</text>
+                <text x="214" y="88" text-anchor="middle" class="ill-muted">frozen</text>
+                <rect x="154" y="140" width="120" height="60" rx="8" class="ill-acc" opacity=".18"/>
+                <text x="214" y="166" text-anchor="middle" class="ill-fg">cross-attention</text>
+                <text x="214" y="184" text-anchor="middle" class="ill-muted">trainable</text>
+                <path d="M214 112v26" class="ill-acc-s" stroke-width="1.5" fill="none"/>
+                <path d="M276 170h30" class="ill-acc-s" stroke-width="1.5" fill="none"/>
+                <g transform="translate(310 130)">
+                  <rect width="70" height="70" rx="6" fill="none" class="ill-line" stroke-width="1.4"/>
+                  <g class="ill-acc"><rect x="8" y="8" width="12" height="12" opacity=".12"/><rect x="22" y="8" width="12" height="12" opacity=".2"/><rect x="36" y="22" width="12" height="12" opacity=".7"/><rect x="50" y="22" width="12" height="12" opacity=".5"/><rect x="36" y="36" width="12" height="12" opacity=".85"/><rect x="50" y="36" width="12" height="12" opacity=".6"/><rect x="8" y="50" width="12" height="12" opacity=".1"/><rect x="22" y="36" width="12" height="12" opacity=".2"/></g>
+                  <rect x="33" y="19" width="32" height="32" fill="none" style="stroke:var(--fg)" stroke-width="2"/>
+                </g>
+                <text x="345" y="222" text-anchor="middle" class="ill-muted">heatmap → box</text>
+                <path d="M382 165h20" class="ill-acc-s" stroke-width="1.5" fill="none"/>
+                <rect x="404" y="140" width="60" height="50" rx="8" class="ill-teal" opacity=".2"/>
+                <text x="434" y="162" text-anchor="middle" class="ill-fg">Qwen</text>
+                <text x="434" y="178" text-anchor="middle" class="ill-fg">2.5-VL</text>
+                <path d="M434 138V96" class="ill-acc-s" stroke-width="1.5" fill="none"/>
+                <rect x="398" y="60" width="72" height="34" rx="8" fill="none" class="ill-line" stroke-width="1.4"/>
+                <text x="434" y="81" text-anchor="middle" class="ill-fg">answer</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>The pipeline: find the evidence, draw it, ask the VLM.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="p-layout">
+      <nav class="side-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#glance">At a glance</a></li>
+          <li><a href="#idea">The idea</a></li>
+          <li><a href="#design">Design choices</a></li>
+          <li><a href="#grounding">Grounding</a></li>
+          <li><a href="#vqa">Downstream VQA</a></li>
+          <li><a href="#lesson">What I took from it</a></li>
+        </ol>
+      </nav>
+
+      <article class="article">
+        <section id="glance">
+          <p class="chapter">00 · Summary</p>
+          <h2>At a glance</h2>
+          <div class="stats">
+            <div class="stat"><div class="v">0.4916</div><div class="k">mean IoU of the predicted boxes on the test set, against 0.0363 for a random box</div></div>
+            <div class="stat"><div class="v">80%</div><div class="k">VQA accuracy with the plain, unboxed image: the best of the three settings</div></div>
+            <div class="stat"><div class="v">81.82%</div><div class="k">on text-in-shape questions with perfect (oracle) boxes, against 92.73% with no box</div></div>
+          </div>
+        </section>
+
+        <section id="idea">
+          <p class="chapter">01 · Question</p>
+          <h2>The idea</h2>
+          <p>Vision-language models often struggle with spatial questions in cluttered scenes. A natural fix is visual prompting: find the region the question is about and mark it on the image before asking. The project has two parts: a light, trainable grounding module that predicts where the evidence is, and an evaluation of how the marked image changes the answers of Qwen2.5-VL-3B-Instruct.</p>
+          <figure class="fig">
+            <div class="frame plain">
+              <div class="samples">
+                <img src="../assets/media/vqa-sample-1.png" alt="Synthetic scene with circles, a triangle and a square; the predicted box is slightly offset from the target square." width="224" height="224" loading="lazy">
+                <img src="../assets/media/vqa-sample-2.png" alt="Synthetic scene; the predicted box encloses the target triangle together with its target box." width="224" height="224" loading="lazy">
+                <img src="../assets/media/vqa-sample-3.png" alt="Synthetic scene; the predicted box is a little wider than the target square at the bottom left." width="224" height="224" loading="lazy">
+              </div>
+              <p class="legend"><span><i style="border-color:#e11d1d"></i>target box</span><span><i style="border-color:#159a2b"></i>predicted box</span></p>
+            </div>
+            <figcaption><b>Test samples from the repository.</b> Synthetic 224 × 224 scenes of coloured shapes, some carrying a letter or digit. Questions ask about an attribute of a shape or about the text inside it.</figcaption>
+          </figure>
+        </section>
+
+        <section id="design">
+          <p class="chapter">02 · Method</p>
+          <h2>Design choices</h2>
+          <p>The grounding module is a cross-attention head over the patch tokens of a fully frozen CLIP ViT-B/16. A phrase from the question is the query; the output is a relevance score for each of the 196 patches, which is thresholded into a box.</p>
+          <ul class="bul">
+            <li><strong>Sigmoid, not softmax.</strong> A softmax over 196 patches forces the average value to about 0.005, which stalled training under a binary cross-entropy loss. An independent sigmoid per patch treats each patch as its own yes/no target.</li>
+            <li><strong>Loss.</strong> Binary cross-entropy plus 0.5 × Dice loss, so the predicted region also overlaps the target as a whole.</li>
+            <li><strong>Position awareness.</strong> A normalised 2D coordinate grid is concatenated to the patch tokens, so questions such as "top-left" can be answered by a frozen backbone.</li>
+            <li><strong>No answer leakage.</strong> The boxes shown to the VLM are drawn as a neutral black outline. A red or green box would leak the answer to colour questions.</li>
+          </ul>
+        </section>
+
+        <section id="grounding">
+          <p class="chapter">03 · Part one</p>
+          <h2>Grounding works, within limits</h2>
+          <p>On 200 test scenes, the module reaches a mean IoU of <strong>0.4916</strong>, well above simple baselines (random box 0.0363, centre box 0.0700) and above the project's IoU ≥ 0.30 gate. 58% of the predicted boxes reach IoU ≥ 0.3 and 45% reach IoU ≥ 0.5, so the localisation is useful but far from perfect.</p>
+        </section>
+
+        <section id="vqa">
+          <p class="chapter">04 · Part two</p>
+          <h2>What the box does to the answers</h2>
+          <p>Exact-match accuracy of Qwen2.5-VL on 100 fixed test questions, in three settings: the plain image, the image with the predicted box, and the image with the perfect (oracle) box.</p>
+          <div class="bar-group">
+            <h4>All questions (n = 100)</h4>
+            <div class="bars" role="list">
+              <div class="bar best" role="listitem"><span>Full image</span><span class="track"><span class="fill" style="display:block;width:80%"></span></span><span class="pct">80.00%</span></div>
+              <div class="bar" role="listitem"><span>Predicted box</span><span class="track"><span class="fill" style="display:block;width:77%"></span></span><span class="pct">77.00%</span></div>
+              <div class="bar" role="listitem"><span>Oracle box</span><span class="track"><span class="fill" style="display:block;width:73%"></span></span><span class="pct">73.00%</span></div>
+            </div>
+          </div>
+          <div class="bar-group">
+            <h4>Text-in-shape questions (n = 55)</h4>
+            <div class="bars" role="list">
+              <div class="bar best" role="listitem"><span>Full image</span><span class="track"><span class="fill" style="display:block;width:92.73%"></span></span><span class="pct">92.73%</span></div>
+              <div class="bar" role="listitem"><span>Predicted box</span><span class="track"><span class="fill" style="display:block;width:87.27%"></span></span><span class="pct">87.27%</span></div>
+              <div class="bar" role="listitem"><span>Oracle box</span><span class="track"><span class="fill" style="display:block;width:81.82%"></span></span><span class="pct">81.82%</span></div>
+            </div>
+          </div>
+          <div class="bar-group">
+            <h4>Attribute questions (n = 45)</h4>
+            <div class="bars" role="list">
+              <div class="bar best" role="listitem"><span>Full image</span><span class="track"><span class="fill" style="display:block;width:64.44%"></span></span><span class="pct">64.44%</span></div>
+              <div class="bar best" role="listitem"><span>Predicted box</span><span class="track"><span class="fill" style="display:block;width:64.44%"></span></span><span class="pct">64.44%</span></div>
+              <div class="bar" role="listitem"><span>Oracle box</span><span class="track"><span class="fill" style="display:block;width:62.22%"></span></span><span class="pct">62.22%</span></div>
+            </div>
+          </div>
+          <p style="margin-top:1.2rem">Boxing did not help on this data. The plain image was best overall, and the drop was largest on text-in-shape questions, where the <em>perfect</em> box did worst. The likely reason is occlusion: a thick border drawn tight around a small shape covers part of the characters the model has to read, while the looser predicted boxes cover less.</p>
+          <figure class="fig">
+            <div class="frame plain" style="max-width:26rem">
+              <div class="samples">
+                <img src="../assets/media/vqa-full.png" alt="Synthetic scene shown to the VLM without a box." width="224" height="224" loading="lazy">
+                <img src="../assets/media/vqa-boxed.png" alt="The same scene with a black evidence box drawn tightly around the blue square labelled D." width="224" height="224" loading="lazy">
+              </div>
+            </div>
+            <figcaption><b>What the VLM sees.</b> Without a box (left) and with a neutral black evidence box (right). On a small shape, a tight border sits right on top of the label.</figcaption>
+          </figure>
+        </section>
+
+        <section id="lesson">
+          <p class="chapter">05 · Takeaway</p>
+          <h2>What I took from it</h2>
+          <div class="note"><b>Finding</b><p>A better box is not automatically a better prompt. Marks drawn on the image are part of the input, and they can hide exactly the detail the question asks about.</p></div>
+          <p>The evaluation is small (synthetic scenes, 100 VQA questions, one 3B model), so these numbers describe this setting only. Natural next steps would be softer highlights (dimming or blurring the rest of the image instead of drawing a border) and real images with text.</p>
+          <nav class="next-prev" aria-label="More projects">
+            <a href="carla-rl.html"><span>← Previous project</span><strong>Learning to drive in CARLA</strong></a>
+            <a href="../projects.html"><span>All projects →</span><strong>Projects</strong></a>
+          </nav>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Mohammadmahdi Yaribaran · Tehran, Iran</p>
+    <p class="muted mono">Last updated: Nov 2026</p>
+  </footer>
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>

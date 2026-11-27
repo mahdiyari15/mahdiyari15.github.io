@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Mohammadmahdi Yaribaran</title>
+  <meta name="description" content="Research and course projects by Mohammadmahdi Yaribaran: semantic forwarding in NDN, reinforcement learning for driving in CARLA, vision-language survival prediction, label-free anomaly detection, visual grounding for VQA and distributed systems.">
+  <meta name="theme-color" content="#0d0f14">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/theme.js"></script>
+</head>
+<body data-page="projects">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">MY</span>M. Yaribaran</a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html" class="current" aria-current="page">Projects</a>
+        <a href="cv.html">CV</a>
+        <a href="teaching.html">Teaching</a>
+      </div>
+      <div class="nav-tools">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light / dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page" id="main">
+    <header class="page-head">
+      <h1 class="kinetic">Projects</h1>
+      <p class="muted">Research projects first, then course and side projects. Pages marked "read more" explain the problem, the idea and the results in plain language, with figures and video.</p>
+    </header>
+
+    <section class="cv-sec" id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Research</h2>
+      <div class="mgrid two">
+        <a class="mcard" href="projects/gs-ndn.html">
+          <div class="thumb"><img class="contain" src="assets/media/gs-ndn-fig-scaling.png" alt="Plot: encoder inferences against the number of edge routers; the per-router cache rises while gossip sharing stays nearly flat." width="2190" height="1055" loading="lazy"></div>
+          <div class="body">
+            <span class="when">Summer 2026 · M. R. Shakournia · IEEE IST 2026 (poster)</span>
+            <h3>Gossip-scaled semantic forwarding in NDN</h3>
+            <p>Routers share name resolutions that a producer has already confirmed. From 1 to 16 edge routers, encoder calls grow +9.9% instead of +59.6% for a per-router cache. Accepted at IEEE IST 2026; I am second author.</p>
+            <div class="foot"><ul class="tags"><li>NDN</li><li>gossip</li><li>simulation</li></ul><span class="go">Read more →</span></div>
+          </div>
+        </a>
+        <a class="mcard" href="projects/carla-rl.html">
+          <div class="thumb"><img src="assets/media/carla-drive-poster.jpg" alt="Frame from a CARLA simulation: the ego car drives on a custom map next to a highlighted truck." width="640" height="360" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>video</span></div>
+          <div class="body">
+            <span class="when">2025 – 2026 · Dr. M. Modarressi · UT-Car team</span>
+            <h3>Learning to drive in CARLA</h3>
+            <p>Behaviour cloning from human demonstrations, offline RL (IQL, AWAC) and online fine-tuning (SAC, PPO) in 30-car traffic. The best committed SAC run survived 13 of 30 evaluation episodes, where cloning alone survived none.</p>
+            <div class="foot"><ul class="tags"><li>RL</li><li>imitation</li><li>CARLA</li></ul><span class="go">Read more →</span></div>
+          </div>
+        </a>
+        <article class="mcard">
+          <div class="thumb">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Illustration: image tiles, a text report and a survival curve">
+              <rect class="ill-bg" width="320" height="180"/>
+              <g class="ill-acc">
+                <rect x="22" y="34" width="22" height="22" rx="3" opacity=".55"/><rect x="48" y="34" width="22" height="22" rx="3" opacity=".25"/><rect x="74" y="34" width="22" height="22" rx="3" opacity=".7"/><rect x="100" y="34" width="22" height="22" rx="3" opacity=".18"/><rect x="126" y="34" width="22" height="22" rx="3" opacity=".4"/>
+                <rect x="22" y="60" width="22" height="22" rx="3" opacity=".2"/><rect x="48" y="60" width="22" height="22" rx="3" opacity=".8"/><rect x="74" y="60" width="22" height="22" rx="3" opacity=".35"/><rect x="100" y="60" width="22" height="22" rx="3" opacity=".6"/><rect x="126" y="60" width="22" height="22" rx="3" opacity=".22"/>
+                <rect x="22" y="86" width="22" height="22" rx="3" opacity=".45"/><rect x="48" y="86" width="22" height="22" rx="3" opacity=".3"/><rect x="74" y="86" width="22" height="22" rx="3" opacity=".15"/><rect x="100" y="86" width="22" height="22" rx="3" opacity=".75"/><rect x="126" y="86" width="22" height="22" rx="3" opacity=".5"/>
+                <rect x="22" y="112" width="22" height="22" rx="3" opacity=".3"/><rect x="48" y="112" width="22" height="22" rx="3" opacity=".6"/><rect x="74" y="112" width="22" height="22" rx="3" opacity=".42"/><rect x="100" y="112" width="22" height="22" rx="3" opacity=".2"/><rect x="126" y="112" width="22" height="22" rx="3" opacity=".65"/>
+              </g>
+              <g class="ill-muted" opacity=".55"><rect x="166" y="38" width="46" height="5" rx="2.5"/><rect x="166" y="50" width="38" height="5" rx="2.5"/><rect x="166" y="62" width="44" height="5" rx="2.5"/><rect x="166" y="74" width="30" height="5" rx="2.5"/></g>
+              <path class="ill-acc-s" d="M156 70h6" stroke-width="2" fill="none"/>
+              <g fill="none" stroke-width="2.2"><path class="ill-teal-s" d="M228 40h18v16h14v22h12v18h12v20h16"/><path class="ill-line" d="M226 36v108h76" stroke-width="1.2"/></g>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="when">2026 – now · Dr. B. Moshiri</span>
+            <h3>Vision-language survival prediction from pathology slides</h3>
+            <p>Using information from clinical reports to guide vision-language models that predict cancer survival from whole-slide pathology images. Alongside it, a systematic review of how histopathology is fused with other patient data, with its protocol pre-registered on OSF Registries.</p>
+            <div class="foot"><ul class="tags teal"><li>VLM</li><li>survival</li><li>pathology</li></ul><span class="status-tag">unpublished · details after publication</span></div>
+          </div>
+        </article>
+        <article class="mcard">
+          <div class="thumb">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Illustration: contour map with scattered samples and a few highlighted anomalies">
+              <rect class="ill-bg" width="320" height="180"/>
+              <g class="ill-line" fill="none" stroke-width="1.3">
+                <ellipse cx="150" cy="92" rx="128" ry="70"/><ellipse cx="156" cy="88" rx="96" ry="52"/><ellipse cx="164" cy="84" rx="64" ry="34"/><ellipse cx="172" cy="80" rx="32" ry="16"/>
+              </g>
+              <g class="ill-muted" opacity=".6">
+                <circle cx="60" cy="60" r="2.6"/><circle cx="84" cy="122" r="2.6"/><circle cx="110" cy="48" r="2.6"/><circle cx="128" cy="140" r="2.6"/><circle cx="146" cy="70" r="2.6"/><circle cx="198" cy="124" r="2.6"/><circle cx="224" cy="52" r="2.6"/><circle cx="246" cy="104" r="2.6"/><circle cx="270" cy="72" r="2.6"/><circle cx="96" cy="88" r="2.6"/><circle cx="182" cy="150" r="2.6"/><circle cx="40" cy="104" r="2.6"/><circle cx="292" cy="130" r="2.6"/><circle cx="214" cy="92" r="2.6"/><circle cx="132" cy="104" r="2.6"/>
+              </g>
+              <g class="ill-acc"><circle cx="176" cy="78" r="3.4"/><circle cx="160" cy="96" r="3.4"/><circle cx="238" cy="140" r="3.4"/></g>
+              <g class="ill-acc-s" fill="none" stroke-width="1.4" opacity=".8"><circle cx="176" cy="78" r="9"/><circle cx="160" cy="96" r="9"/><circle cx="238" cy="140" r="9"/></g>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="when">2025 – now · Dr. B. Bahrak</span>
+            <h3>Label-free anomaly detection for mineral exploration</h3>
+            <p>Detecting geochemical anomalies for mineral exploration when almost no reliable labels exist, and building benchmarks so that methods can be compared fairly against a known ground truth.</p>
+            <div class="foot"><ul class="tags teal"><li>anomaly detection</li><li>geochemistry</li></ul><span class="status-tag">unpublished · details after publication</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cv-sec" id="other" aria-labelledby="other-h">
+      <h2 id="other-h">Course and side projects</h2>
+      <div class="mgrid">
+        <a class="mcard" href="projects/vqa-boxing.html">
+          <div class="thumb">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Illustration: an image with a box around the evidence and a question">
+              <rect class="ill-bg" width="320" height="180"/>
+              <rect x="22" y="22" width="150" height="136" rx="6" fill="none" class="ill-line" stroke-width="1.4"/>
+              <circle cx="70" cy="70" r="20" class="ill-teal" opacity=".85"/>
+              <rect x="104" y="92" width="44" height="40" rx="4" class="ill-acc" opacity=".8"/>
+              <path d="M46 140l18-30 18 30z" class="ill-muted" opacity=".6"/>
+              <rect x="96" y="84" width="60" height="56" rx="3" fill="none" style="stroke:var(--fg)" stroke-width="2.4"/>
+              <rect x="188" y="40" width="114" height="34" rx="8" class="ill-line" fill="none" stroke-width="1.4"/>
+              <text x="198" y="61" font-family="IBM Plex Mono, monospace" font-size="11" class="ill-muted">Q: which letter?</text>
+              <path d="M200 98h82" class="ill-acc-s" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>
+              <path d="M282 98l-7-4v8z" class="ill-acc"/>
+              <rect x="188" y="114" width="114" height="30" rx="8" class="ill-acc" opacity=".16"/>
+              <text x="200" y="133" font-family="IBM Plex Mono, monospace" font-size="11" class="ill-fg">Qwen2.5-VL</text>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="when">2026 · research task</span>
+            <h3>Visual evidence boxing for VQA</h3>
+            <p>A cross-attention module on a frozen CLIP ViT-B/16 boxes the evidence for a question (mean IoU 0.4916), and the boxed image goes to Qwen2.5-VL-3B. The plain image still answered best: boxes hurt text-reading questions.</p>
+            <div class="foot"><span class="lang l-py">Python · PyTorch</span><span class="go">Read more →</span></div>
+          </div>
+        </a>
+        <a class="mcard" href="https://github.com/mahdiyari15/distributed-systems-projects" target="_blank" rel="noopener">
+          <div class="thumb">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Illustration: a small network of nodes exchanging messages">
+              <rect class="ill-bg" width="320" height="180"/>
+              <g class="ill-line" stroke-width="1.4"><path d="M70 60L150 40M70 60L110 130M150 40L230 70M110 130L200 140M200 140L230 70M150 40L200 140M230 70L270 120M200 140L270 120"/></g>
+              <path d="M150 40Q190 30 230 70" class="ill-acc-s" fill="none" stroke-width="2" stroke-dasharray="5 5"/>
+              <g class="ill-teal"><circle cx="70" cy="60" r="9"/><circle cx="110" cy="130" r="9"/><circle cx="270" cy="120" r="9"/></g>
+              <g class="ill-acc"><circle cx="150" cy="40" r="10"/><circle cx="230" cy="70" r="10"/><circle cx="200" cy="140" r="9"/></g>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="when">Distributed Systems course</span>
+            <h3>Distributed systems in Go</h3>
+            <p>A client-worker calculator over named pipes and a Go scheduler benchmark; RPC services across several VMs with publish/subscribe; and a three-replica key-value store comparing eventual and majority-quorum consistency. The final project became GS-NDN.</p>
+            <div class="foot"><span class="lang l-go">Go · Docker · Python</span><span class="go">GitHub ↗</span></div>
+          </div>
+        </a>
+        <a class="mcard" href="https://github.com/mahdiyari15/Data-science-projects" target="_blank" rel="noopener">
+          <div class="thumb">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Illustration: text tokens mapped to embedding vectors">
+              <rect class="ill-bg" width="320" height="180"/>
+              <g class="ill-muted" opacity=".5"><rect x="30" y="40" width="70" height="12" rx="6"/><rect x="30" y="62" width="54" height="12" rx="6"/><rect x="30" y="84" width="80" height="12" rx="6"/><rect x="30" y="106" width="46" height="12" rx="6"/><rect x="30" y="128" width="64" height="12" rx="6"/></g>
+              <path d="M124 90h40" class="ill-acc-s" stroke-width="1.6" fill="none"/><path d="M164 90l-7-4v8z" class="ill-acc"/>
+              <g class="ill-acc"><rect x="184" y="44" width="10" height="92" rx="2" opacity=".25"/><rect x="200" y="62" width="10" height="74" rx="2" opacity=".55"/><rect x="216" y="38" width="10" height="98" rx="2" opacity=".8"/><rect x="232" y="80" width="10" height="56" rx="2" opacity=".4"/><rect x="248" y="56" width="10" height="80" rx="2" opacity=".65"/><rect x="264" y="96" width="10" height="40" rx="2" opacity=".3"/><rect x="280" y="70" width="10" height="66" rx="2" opacity=".5"/></g>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="when">Data Science course · team project</span>
+            <h3>LLM adaptation and semantic search</h3>
+            <p>Compared in-context learning with LoRA fine-tuning for adapting an LLM, and built an embedding-based semantic search system.</p>
+            <div class="foot"><span class="lang l-nb">Python · NLP</span><span class="go">GitHub ↗</span></div>
+          </div>
+        </a>
+      </div>
+      <p class="more"><a href="https://github.com/mahdiyari15" target="_blank" rel="noopener">More on GitHub ↗</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Mohammadmahdi Yaribaran · Tehran, Iran</p>
+    <p class="muted mono">Last updated: Nov 2026</p>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

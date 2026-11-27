@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GS-NDN · Gossip-Scaled Semantic Forwarding · M. Yaribaran</title>
+  <meta name="description" content="Gossip-Scaled Semantic Forwarding in Named Data Networking (IEEE IST 2026, poster): routers share producer-confirmed name resolutions over gossip, so encoder cost stays nearly flat as the network grows.">
+  <meta property="og:title" content="Gossip-Scaled Semantic Forwarding in Named Data Networking">
+  <meta property="og:description" content="IEEE IST 2026 poster. Share what the producer confirmed, not what each router guessed.">
+  <meta property="og:image" content="../assets/media/gs-ndn-fig-scaling.png">
+  <meta name="theme-color" content="#0d0f14">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
+</head>
+<body data-page="project">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">MY</span>M. Yaribaran</a>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../projects.html" class="current">Projects</a>
+        <a href="../cv.html">CV</a>
+        <a href="../teaching.html">Teaching</a>
+      </div>
+      <div class="nav-tools">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light / dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="p-hero">
+      <div class="p-hero-inner">
+        <div>
+          <p class="crumbs"><a href="../projects.html">Projects</a><span>/</span>Networking</p>
+          <p class="kicker">IEEE IST 2026<span class="sep">/</span>Poster<span class="sep">/</span>Accepted</p>
+          <h1 class="kinetic">Gossip-Scaled Semantic Forwarding in Named Data Networking</h1>
+          <p class="lead">When two hospitals name the same sensor differently, a Named Data Network drops the request. Matching names by meaning fixes that, but runs a neural encoder on every miss. We let routers share what a producer has already confirmed, so that cost stays nearly flat as the network grows.</p>
+          <div class="btn-row">
+            <a class="primary" href="../papers/IST2026_GS-NDN.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 2.8h8.5L19 7.3V21.2H6zM14 3v5h5M9 12.5h7M9 16h7"/></svg>Paper PDF</a>
+            <a href="../papers/IST2026_GS-NDN_poster.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 3.5h16v17H4zM4 9h16M10 9v11.5"/></svg>Poster PDF</a>
+            <a href="https://github.com/mahdiyari15/distributed-systems-projects/tree/main/Final_Project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/></svg>Code</a>
+            <a href="https://ist.itrc.ac.ir/2026/en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z"/></svg>Conference</a>
+          </div>
+          <dl class="meta-grid">
+            <div class="wide"><dt>Authors</dt><dd>S. Taghizadeh, <b>M. Yaribaran</b>, M. R. Shakournia, P. Jamshidi, S. Rahmani</dd></div>
+            <div><dt>Venue</dt><dd>12th International Symposium on Telecommunications (IEEE IST 2026)</dd></div>
+            <div><dt>My role</dt><dd>Second author</dd></div>
+            <div><dt>Where</dt><dd>School of ECE, University of Tehran · Summer 2026</dd></div>
+          </dl>
+        </div>
+        <figure class="cover">
+          <div class="frame"><img src="../assets/media/gs-ndn-fig-scaling.png" alt="Two panels, hospital and city: encoder inferences per run against the number of edge routers. SAF stays near 2000, the per-router cache SAF+ES climbs from about 800 to about 1300, and GS-NDN stays close to 900." width="2190" height="1055"></div>
+          <figcaption>Encoder calls against network size. The per-router cache (green) climbs; gossip sharing (orange) stays nearly flat.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="p-layout">
+      <nav class="side-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#glance">At a glance</a></li>
+          <li><a href="#problem">The problem</a></li>
+          <li><a href="#idea">The idea</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#limits">Where it stops helping</a></li>
+          <li><a href="#side">Two side findings</a></li>
+          <li><a href="#setup">How we tested it</a></li>
+          <li><a href="#poster">Poster</a></li>
+          <li><a href="#cite">Cite</a></li>
+        </ol>
+      </nav>
+
+      <article class="article">
+        <section id="glance">
+          <p class="chapter">00 · Summary</p>
+          <h2>At a glance</h2>
+          <div class="stats">
+            <div class="stat"><div class="v">+9.9%</div><div class="k">growth in encoder calls from 1 to 16 edge routers with gossip sharing, against +59.6% for a per-router cache (hospital)</div></div>
+            <div class="stat"><div class="v">27.7%</div><div class="k">of encoder inferences removed at 16 edge routers (hospital; 28.3% on city)</div></div>
+            <div class="stat"><div class="v">634 <small>J</small></div><div class="k">energy at 8 edge routers, against 735 J uncached and 654 J for a per-router cache (hospital)</div></div>
+            <div class="stat"><div class="v">84%</div><div class="k">of the satisfaction lost to a poisoning attacker recovered by peer reputation, at 50% compromised routers (hospital)</div></div>
+          </div>
+          <p class="quote">Share what the producer confirmed, not what each router guessed.</p>
+        </section>
+
+        <section id="problem">
+          <p class="chapter">01 · Background</p>
+          <h2>The problem: one sensor, two names</h2>
+          <p>Named Data Networking (NDN) routes requests by the <em>name</em> of the data, not by the address of a machine. A router looks the name up in its forwarding table, and if nothing matches, the request is dropped. That is a problem when different organisations describe the same thing in different words:</p>
+          <div class="names" role="list">
+            <div role="listitem"><span class="who ask">client asks for</span><code>/hospital/temp-sensor/room-101</code></div>
+            <div role="listitem"><span class="who has">network advertises</span><code>/smart-hospital/floor-1/temperature/room-101</code></div>
+          </div>
+          <p>The data is one hop away, but exact matching cannot see it. <strong>Semantic forwarding</strong> fixes this by turning both names into sentence embeddings and matching them by cosine similarity. The catch is cost: running the encoder is far more expensive than the lookup itself.</p>
+          <div class="two-col">
+            <div><h4>One encoder call</h4><p><strong>7.045 ms</strong> for a MiniLM-L6 inference on CPU.</p></div>
+            <div><h4>One similarity search</h4><p><strong>0.0045 ms</strong> over the 50-entry forwarding table, a ratio of about 1566:1.</p></div>
+          </div>
+          <p>So the only number worth reducing is <em>how often</em> the encoder runs. The existing design caches each resolution at the router that made it. Under a fixed offered load, adding routers splits the same traffic into thinner slices, so each cache learns less and the network as a whole calls the encoder more often as it grows.</p>
+        </section>
+
+        <section id="idea">
+          <p class="chapter">02 · Method</p>
+          <h2>The idea: share only what was confirmed</h2>
+          <p>Instead of a bigger cache at every router, we make the cache shared. NDN already has a natural check for this: a semantic match is only a guess until the producer answers it, and a returned Data packet is that answer. So a mapping is admitted to gossip only after it has been confirmed.</p>
+          <ol class="flow">
+            <li><b>Router A misses</b>A request finds no exact match. Router A runs the encoder once and forwards the request by similarity.</li>
+            <li><b>The producer answers</b>Data comes back from the right service. The name mapping is now confirmed, not guessed.</li>
+            <li class="hl"><b>A gossips it</b>Routers B and C learn the mapping over gossip and resolve the same wording without running the encoder.</li>
+          </ol>
+          <p>The gossip layer is the classical anti-entropy plus rumour-spreading pair with fanout 2 and a 0.5 s period. Peers are trusted by the Wilson lower bound of their verified success rate, which becomes important under attack (see <a href="#side">side findings</a>).</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th scope="col">Method</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                <tr><td>SAF</td><td>Semantic forwarding, no cache: pays the encoder on every forwarding-table miss</td></tr>
+                <tr><td>SAF+ES</td><td>Adds a per-router Embedding Store (the baseline design)</td></tr>
+                <tr class="ours"><td>GS-NDN (ours)</td><td>Gossip-shared, producer-confirmed mappings</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="results">
+          <p class="chapter">03 · Evidence</p>
+          <h2>Results</h2>
+          <h3>Encoder cost stays nearly flat</h3>
+          <p>From 1 to 16 edge routers, the per-router cache grows <strong>+59.6%</strong> on the hospital catalog and <strong>+67.4%</strong> on city. Sharing holds that to <strong>+9.9%</strong> and <strong>+17.3%</strong>, removing <strong>27.7%</strong> and <strong>28.3%</strong> of inferences at 16 edge routers. The separation is well outside sampling error: on hospital at 16 edge routers, 1329.8 ± 29.7 encoder calls for the per-router cache against 961.5 ± 19.2 for sharing (n = 20, 95% CI).</p>
+          <h3>Latency and energy</h3>
+          <p>At a single edge router, where the encoder is the bottleneck, the uncached p95 round-trip time on hospital rises from 79 to 172 ms between 30 and 300 Interests/s, while cached and gossiped variants stay at 78–83 ms. At 8 edge routers GS-NDN uses 634 J against 735 J uncached and 654 J for a per-router cache, with no loss of satisfaction.</p>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <caption>p95 at one edge router; energy and ISR (Interest satisfaction rate) at 8 edge routers and 150 Interests/s. 20-seed means over 30 s runs (Table II of the paper).</caption>
+              <thead>
+                <tr><th scope="col">Catalog / method</th><th scope="col" class="num">p95 @30 (ms)</th><th scope="col" class="num">@200</th><th scope="col" class="num">@300</th><th scope="col" class="num">Energy (J)</th><th scope="col" class="num">ISR</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>hospital · SAF</td><td class="num">79</td><td class="num">98</td><td class="num">172</td><td class="num">735</td><td class="num">0.932</td></tr>
+                <tr><td>hospital · SAF+ES</td><td class="num">78</td><td class="num">80</td><td class="num">82</td><td class="num">654</td><td class="num">0.932</td></tr>
+                <tr class="ours"><td>hospital · GS-NDN</td><td class="num">78</td><td class="num">80</td><td class="num">83</td><td class="num">634</td><td class="num">0.937</td></tr>
+                <tr><td>city · SAF</td><td class="num">77</td><td class="num">89</td><td class="num">109</td><td class="num">708</td><td class="num">0.941</td></tr>
+                <tr><td>city · SAF+ES</td><td class="num">77</td><td class="num">77</td><td class="num">78</td><td class="num">636</td><td class="num">0.940</td></tr>
+                <tr class="ours"><td>city · GS-NDN</td><td class="num">77</td><td class="num">77</td><td class="num">78</td><td class="num">618</td><td class="num">0.958</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Why not just turn on NDN sync?</h3>
+          <p>NDN already ships synchronisation protocols, so this was the first objection we expected. An arm in which every router reconciles with every peer each round, uncapped, removes <em>fewer</em> inferences than the bounded protocol (21.0% against 25.6% at 16 edge routers) for 1.2–1.6× the bytes. What matters is what is shared and when, not how aggressively.</p>
+          <p>The gossip period is a real trade-off: sweeping it from 0.25 to 5 s at 16 edge routers moves the saving from 24.4% to 18.0% while gossip traffic falls from 933 to 433 kB. The chosen 0.5 s is Pareto-optimal among the points measured.</p>
+        </section>
+
+        <section id="limits">
+          <p class="chapter">04 · Honest limits</p>
+          <h2>Where it stops helping</h2>
+          <p>The paper measures the boundaries of the result as carefully as the result itself.</p>
+          <ul class="bul">
+            <li><strong>Small networks.</strong> At one edge router there is nobody to share with, and anti-entropy costs 4–5% more inferences than a plain per-router cache. The benefit appears from about four edge routers upward.</li>
+            <li><strong>Long runs.</strong> A cold cache is paid for once per router. Over 600 s instead of 60 s, gossip's saving at 16 edge routers falls from 25.6% to 6.5% (city: 26.8% to 9.2%). The ordering never reverses; the magnitude does.</li>
+            <li><strong>Recognition is an upper bound.</strong> Rewordings drawn from real ontologies are harder than our own lexicon: on city, rank-1 recognition falls to 0.578 against 0.920. The scaling result is not affected, since it counts encoder calls.</li>
+            <li><strong>Fixed load.</strong> Offered load is fixed throughout. If load grows with the network, caches need not thin and the case for sharing weakens; that regime is the first one worth measuring next.</li>
+          </ul>
+        </section>
+
+        <section id="side">
+          <p class="chapter">05 · By-products</p>
+          <h2>Two side findings</h2>
+          <p>Verifying every shared mapping against the producer turned out to give two more results.</p>
+          <h3>The feedback is biased, not just noisy</h3>
+          <p>When a producer refuses a request, it can mean "this name is not mine" (the route was wrong) or "this name is mine, but not in that wording" (the route was right). NDN's Network Nack cannot carry that difference. Our own first producer model got this wrong: 132 of 157 refusals of wrong routes were labelled as unknown wordings. We fixed the model and report where the fix helps and where it does not.</p>
+          <h3>Routers can audit their peers</h3>
+          <p>A gossiped mapping, unlike a gossiped gradient, can be checked against its producer. Each refusal is charged to the peer that supplied the mapping, and trust is a Wilson lower bound on that peer's success rate. Against a persistent poisoning attacker, this attenuates the attack by 1.2× to 2.0× under the evaluated injection rates. At 50% compromised routers, reputation recovers 0.162 of the 0.194 satisfaction the attack costs on hospital (84%) and 0.177 of 0.207 on city (86%), and it costs nothing without an attack (0.941 against 0.941).</p>
+          <figure class="fig">
+            <a class="zoom" href="../assets/media/gs-ndn-fig2.jpg" target="_blank" rel="noopener"><div class="frame"><img src="../assets/media/gs-ndn-fig2.jpg" alt="Four panels from the paper: satisfaction and realised error against the share of compromised routers, for imports unverified, GS-NDN and GS-NDN with reputation, on the hospital and city catalogs. Reputation keeps satisfaction highest and error lowest." width="1200" height="619" loading="lazy"></div></a>
+            <figcaption><b>Fig. 2 of the paper.</b> Satisfaction (top) and realised error (bottom) under a persistent poisoning attacker. Reputation (purple) is free at zero compromise and recovers most of the attack's cost.</figcaption>
+          </figure>
+        </section>
+
+        <section id="setup">
+          <p class="chapter">06 · Setup</p>
+          <h2>How we tested it</h2>
+          <ul class="bul">
+            <li>A discrete-event simulator with one FIFO queue per router, so extra work in the forwarding path shows up as queueing delay. Its transport layer is cross-validated against ndnSIM: median round-trip times agree to within 0.11 ms.</li>
+            <li>Names are embedded with all-MiniLM-L6-v2 on CPU, the same encoder as the baseline, at a similarity threshold of 0.7.</li>
+            <li>Two catalogs, hospital and city, each with 50 services, 300 rewordings and 350 distractors that no service can satisfy, so precision stays measurable.</li>
+            <li>Poisson arrivals with Zipf (α = 1.2) popularity, 1 to 16 edge routers, 150 Interests/s offered load.</li>
+            <li>Every figure is 20 seeded runs with 95% confidence intervals. Success means the <em>right</em> answer from the correct service, not just any answer.</li>
+          </ul>
+        </section>
+
+        <section id="poster">
+          <p class="chapter">07 · Poster</p>
+          <h2>The poster</h2>
+          <div class="poster-wrap">
+            <a class="zoom" href="../assets/media/gs-ndn-poster.jpg" target="_blank" rel="noopener" aria-label="Open the poster image at full size">
+              <div class="frame"><img src="../assets/media/gs-ndn-poster-thumb.jpg" alt="The IEEE IST 2026 poster for GS-NDN, with sections for introduction, research goal, methodology, results, conclusion and references." width="640" height="914" loading="lazy"></div>
+            </a>
+            <div>
+              <p>Presented as a poster at the 12th International Symposium on Telecommunications (IEEE IST 2026). Click the image for a large version, or open the original PDF for print quality.</p>
+              <ul class="pub-links">
+                <li><a class="primary" href="../papers/IST2026_GS-NDN_poster.pdf" target="_blank" rel="noopener">Poster PDF</a></li>
+                <li><a href="../assets/media/gs-ndn-poster.jpg" target="_blank" rel="noopener">Large image</a></li>
+                <li><a href="../papers/IST2026_GS-NDN.pdf" target="_blank" rel="noopener">Paper PDF</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="cite">
+          <p class="chapter">08 · Reference</p>
+          <h2>Cite</h2>
+          <div class="bib">
+            <button class="copy-btn" type="button" data-copy="bibtex">copy</button>
+<pre id="bibtex">@inproceedings{taghizadeh2026gsndn,
+  title     = {Gossip-Scaled Semantic Forwarding in Named Data Networking},
+  author    = {Taghizadeh, Sajjad and YariBaran, MohammadMahdi and
+               Shakournia, Mohammad R. and Jamshidi, Pooya and
+               Rahmani, Shahpour},
+  booktitle = {2026 12th International Symposium on Telecommunication (IST)},
+  year      = {2026},
+  publisher = {IEEE}
+}</pre>
+          </div>
+          <nav class="next-prev" aria-label="More projects">
+            <a href="../projects.html"><span>← All projects</span><strong>Projects</strong></a>
+            <a href="carla-rl.html"><span>Next project →</span><strong>Learning to drive in CARLA</strong></a>
+          </nav>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Mohammadmahdi Yaribaran · Tehran, Iran</p>
+    <p class="muted mono">Last updated: Nov 2026</p>
+  </footer>
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>

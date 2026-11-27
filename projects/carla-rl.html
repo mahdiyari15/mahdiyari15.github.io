@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning to Drive in CARLA · M. Yaribaran</title>
+  <meta name="description" content="UT-Car team project: a driving policy in the CARLA simulator learned from human demonstrations with behaviour cloning, explored with offline RL (IQL, AWAC), and fine-tuned online with SAC and PPO in dense traffic.">
+  <meta property="og:title" content="Learning to drive in CARLA: from demonstrations to online RL">
+  <meta property="og:description" content="Behaviour cloning, offline RL and online fine-tuning for a driving agent in 30-car traffic.">
+  <meta property="og:image" content="../assets/media/carla-drive-poster.jpg">
+  <meta name="theme-color" content="#0d0f14">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
+</head>
+<body data-page="project">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <nav class="nav-inner" aria-label="Main">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">MY</span>M. Yaribaran</a>
+      <div class="nav-links" id="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="../projects.html" class="current">Projects</a>
+        <a href="../cv.html">CV</a>
+        <a href="../teaching.html">Teaching</a>
+      </div>
+      <div class="nav-tools">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light / dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="p-hero">
+      <div class="p-hero-inner">
+        <div>
+          <p class="crumbs"><a href="../projects.html">Projects</a><span>/</span>Reinforcement learning</p>
+          <p class="kicker">UT-Car team<span class="sep">/</span>2025 – 2026</p>
+          <h1 class="kinetic">Learning to drive in CARLA: from demonstrations to online RL</h1>
+          <p class="lead">A driving policy that starts by imitating human drivers and then keeps improving by driving on its own, in dense simulated traffic. Most of the hard work was not the algorithms but keeping a reward honest over runs of up to a million steps.</p>
+          <div class="btn-row">
+            <a class="primary" href="#video"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>Watch the drive</a>
+            <a href="https://github.com/ArianFiroozi/Carla-Integration-Modules" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5"/></svg>Team code</a>
+            <a href="https://github.com/ArianFiroozi/Carla-Integration-Modules/blob/main/docs/TECHNICAL_REPORT.md" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 2.8h8.5L19 7.3V21.2H6zM14 3v5h5M9 12.5h7M9 16h7"/></svg>Technical report</a>
+          </div>
+          <dl class="meta-grid">
+            <div><dt>Team</dt><dd>UT-Car, University of Tehran</dd></div>
+            <div><dt>Supervisor</dt><dd><a href="https://scholar.google.com/citations?user=z7UNzUoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Dr. M. Modarressi</a></dd></div>
+            <div><dt>Stack</dt><dd>CARLA 0.9.15 · PyTorch · Gymnasium</dd></div>
+            <div><dt>Methods</dt><dd>BC · DAgger · IQL · AWAC · SAC · PPO</dd></div>
+          </dl>
+        </div>
+        <figure class="cover">
+          <div class="frame dark"><img src="../assets/media/carla-drive-poster.jpg" alt="Frame from the CARLA simulation: the ego car on a custom road, with a nearby truck highlighted by a bounding box." width="640" height="360"></div>
+          <figcaption>The ego car in traffic on the team's custom map.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="p-layout">
+      <nav class="side-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#video">Video</a></li>
+          <li><a href="#task">The task</a></li>
+          <li><a href="#pipeline">Pipeline</a></li>
+          <li><a href="#reward">Reward over a million steps</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#role">My part</a></li>
+          <li><a href="#scope">Scope</a></li>
+        </ol>
+      </nav>
+
+      <article class="article">
+        <section id="video">
+          <p class="chapter">00 · Demo</p>
+          <h2>The agent driving</h2>
+          <!-- NOTE: placeholder recording. A better recording from the latest run will replace this video (same path: assets/media/carla-drive.mp4, poster frame: assets/media/carla-drive-poster.jpg). -->
+          <figure class="fig">
+            <div class="video-frame">
+              <video controls muted playsinline preload="metadata" poster="../assets/media/carla-drive-poster.jpg" width="640" height="360">
+                <source src="../assets/media/carla-drive.mp4" type="video/mp4">
+                Your browser cannot play this video. <a href="../assets/media/carla-drive.mp4">Download the MP4</a> instead.
+              </video>
+            </div>
+            <figcaption><b>Recording in CARLA, 1 min 40 s.</b> The ego car drives through the team's custom map; vehicles near it are highlighted by their bounding boxes. A recording from the latest run will be added here.</figcaption>
+          </figure>
+        </section>
+
+        <section id="task">
+          <p class="chapter">01 · Setting</p>
+          <h2>The task</h2>
+          <p>The agent has to drive through dense traffic, with <strong>30 other vehicles</strong> on a custom OpenDRIVE map, for as long as possible without crashing, leaving the road or stalling. An episode ends at a cap of 2000 steps, so "survived" means the car drove the whole episode.</p>
+          <div class="two-col">
+            <div><h4>What the agent sees</h4><p>A 25 × 11 bird's-eye grid around the car plus 8 scalar features, built from the simulator's ground-truth state (positions, velocities, map queries), not from cameras.</p></div>
+            <div><h4>What it controls</h4><p>Continuous driving actions, through a Gymnasium environment wrapped around a synchronous CARLA client with collision and lane sensors.</p></div>
+          </div>
+        </section>
+
+        <section id="pipeline">
+          <p class="chapter">02 · Method</p>
+          <h2>From imitation to online RL</h2>
+          <p>Pure reinforcement learning from scratch wastes most of its early experience crashing. Pure imitation copies the demonstrations well but drifts into situations the demonstrator never showed. The project combines the two.</p>
+          <ol class="flow">
+            <li><b>Behaviour cloning</b>Record human demonstrations and train a policy to copy them. This gives a reasonable starting driver.</li>
+            <li><b>Offline RL</b>Explored IQL and AWAC, which learn from the logged, reward-labelled demonstrations without new driving.</li>
+            <li class="hl"><b>Online fine-tuning</b>Warm-start SAC (and, earlier, PPO with a behaviour-cloning loss) from the cloned policy and let it learn by driving in traffic.</li>
+          </ol>
+          <p>The behaviour-cloning policy and the SAC agent share the same CNN + MLP feature extractor, which is what makes the warm start possible: SAC begins from the cloned weights instead of from random ones. DAgger, where a human corrects the policy while it drives, was explored as a second way to fix the drift of plain cloning.</p>
+        </section>
+
+        <section id="reward">
+          <p class="chapter">03 · Lessons</p>
+          <h2>Keeping the reward honest over a million steps</h2>
+          <p>In closed-loop runs of hundreds of thousands to a million steps, a policy finds every gap in the reward. Several of the project's real problems were of this kind, and are documented in the team's technical report:</p>
+          <ul class="bul">
+            <li><strong>The stall equilibrium.</strong> A policy can learn that stopping is safer than driving. The stalling penalty and a progress reward that peaks at a target speed (instead of growing without limit) were tuned so that standing still does not pay.</li>
+            <li><strong>Stale demonstrations.</strong> Demonstrations relabelled under an older reward formula silently disagree with the online reward. The fix was a single reward definition used both for relabelling and for training, and run scripts that refuse to start on a replay buffer older than the reward config.</li>
+            <li><strong>Forensics before reward changes.</strong> Collision forensics on the 1M-step model attributed most failures to off-road and static impacts rather than traffic, which motivated the next reward iteration.</li>
+          </ul>
+          <div class="note"><b>Takeaway</b><p>On long closed-loop runs, the reward and its bookkeeping need as much engineering as the learning algorithm.</p></div>
+        </section>
+
+        <section id="results">
+          <p class="chapter">04 · Evidence</p>
+          <h2>Results</h2>
+          <p>Evaluation episodes in 30-car traffic, re-read from the evaluation files committed to the team repository. "Survived" means the episode reached the 2000-step cap.</p>
+          <div class="stats">
+            <div class="stat"><div class="v">13<small>/30</small></div><div class="k">episodes survived by the best committed SAC run (return 1467 ± 930)</div></div>
+            <div class="stat"><div class="v">0<small>/30</small></div><div class="k">episodes survived by behaviour cloning alone in the same traffic (7 crash, 23 stall)</div></div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <caption>Different rows used different reward versions, so returns are only comparable within a reward era. The 500k-step run's advantage over an earlier SAC run was not statistically significant in a paired test (p = 0.21).</caption>
+              <thead><tr><th scope="col">Policy</th><th scope="col" class="num">Episodes</th><th scope="col" class="num">Return</th><th scope="col" class="num">Mean length</th><th scope="col" class="num">Survived</th></tr></thead>
+              <tbody>
+                <tr><td>Behaviour cloning</td><td class="num">30</td><td class="num">313 ± 637</td><td class="num">300</td><td class="num">0/30</td></tr>
+                <tr class="ours"><td>SAC, 500k steps</td><td class="num">30</td><td class="num">1467 ± 930</td><td class="num">1279</td><td class="num">13/30</td></tr>
+                <tr><td>SAC, 1M steps</td><td class="num">30</td><td class="num">1361 ± 907</td><td class="num">1250</td><td class="num">12/30</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="fig">
+            <a class="zoom" href="../assets/media/carla-sac-dashboard.png" target="_blank" rel="noopener"><div class="frame"><img src="../assets/media/carla-sac-dashboard.png" alt="Eight training curves of a SAC run: critic loss, critic gradient norm, actor loss, entropy temperature, mean Q value, policy log standard deviation, episode return and episode length. Return and length trend upward over training." width="2416" height="985" loading="lazy"></div></a>
+            <figcaption><b>Training dashboard</b> committed with the best SAC run. The bottom-right panels show episode return and episode length rising over training; the length is capped at 2000 steps.</figcaption>
+          </figure>
+        </section>
+
+        <section id="role">
+          <p class="chapter">05 · Contribution</p>
+          <h2>My part</h2>
+          <p>This is a team project. My contributions:</p>
+          <ul class="bul">
+            <li>PPO with an added behaviour-cloning loss, as an early online fine-tuning baseline.</li>
+            <li>Offline RL experiments with IQL and AWAC on the reward-labelled demonstrations.</li>
+            <li>Warm-starting SAC from the behaviour-cloning policy, and fixes to its entropy settings.</li>
+            <li>Reward fixes, long training runs (including the best committed run and a 1M-step run), and collision forensics.</li>
+          </ul>
+        </section>
+
+        <section id="scope">
+          <p class="chapter">06 · Scope</p>
+          <h2>What this does not show</h2>
+          <div class="note warm"><b>Ideal perception</b><p>Observations come from the simulator's ground truth, not from cameras or lidar. The results describe planning and control under ideal perception, not a full self-driving stack.</p></div>
+          <nav class="next-prev" aria-label="More projects">
+            <a href="gs-ndn.html"><span>← Previous project</span><strong>Gossip-scaled semantic forwarding</strong></a>
+            <a href="vqa-boxing.html"><span>Next project →</span><strong>Visual evidence boxing for VQA</strong></a>
+          </nav>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Mohammadmahdi Yaribaran · Tehran, Iran</p>
+    <p class="muted mono">Last updated: Nov 2026</p>
+  </footer>
+
+  <script src="../assets/main.js"></script>
+</body>
+</html>
