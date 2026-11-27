@@ -58,7 +58,7 @@
             <div><dt>Team</dt><dd>UT-Car, University of Tehran</dd></div>
             <div><dt>Supervisor</dt><dd><a href="https://scholar.google.com/citations?user=z7UNzUoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Dr. M. Modarressi</a></dd></div>
             <div><dt>Stack</dt><dd>CARLA 0.9.15 · PyTorch · Gymnasium</dd></div>
-            <div><dt>Methods</dt><dd>BC · DAgger · IQL · AWAC · SAC · PPO</dd></div>
+            <div><dt>Methods</dt><dd>BC · SAC (main) · DAgger, IQL, AWAC, PPO (explored)</dd></div>
           </dl>
         </div>
         <figure class="cover">
@@ -138,14 +138,14 @@
           <p>Evaluation episodes in 30-car traffic, re-read from the evaluation files committed to the team repository. "Survived" means the episode reached the 2000-step cap.</p>
           <div class="stats">
             <div class="stat"><div class="v">13<small>/30</small></div><div class="k">episodes survived by the best committed SAC run (return 1467 ± 930)</div></div>
-            <div class="stat"><div class="v">0<small>/30</small></div><div class="k">episodes survived by behaviour cloning alone in the same traffic (7 crash, 23 stall)</div></div>
+            <div class="stat"><div class="v">0<small>/20</small></div><div class="k">episodes survived by the behaviour-cloning policy that SAC started from</div></div>
           </div>
           <div class="tbl-wrap">
             <table class="tbl">
               <caption>Different rows used different reward versions, so returns are only comparable within a reward era. The 500k-step run's advantage over an earlier SAC run was not statistically significant in a paired test (p = 0.21).</caption>
               <thead><tr><th scope="col">Policy</th><th scope="col" class="num">Episodes</th><th scope="col" class="num">Return</th><th scope="col" class="num">Mean length</th><th scope="col" class="num">Survived</th></tr></thead>
               <tbody>
-                <tr><td>Behaviour cloning</td><td class="num">30</td><td class="num">313 ± 637</td><td class="num">300</td><td class="num">0/30</td></tr>
+                <tr><td>Behaviour cloning (a later BC run)</td><td class="num">30</td><td class="num">313 ± 637</td><td class="num">300</td><td class="num">0/30</td></tr>
                 <tr class="ours"><td>SAC, 500k steps</td><td class="num">30</td><td class="num">1467 ± 930</td><td class="num">1279</td><td class="num">13/30</td></tr>
                 <tr><td>SAC, 1M steps</td><td class="num">30</td><td class="num">1361 ± 907</td><td class="num">1250</td><td class="num">12/30</td></tr>
               </tbody>
@@ -162,10 +162,11 @@
           <h2>My part</h2>
           <p>This is a team project. My contributions:</p>
           <ul class="bul">
-            <li>PPO with an added behaviour-cloning loss, as an early online fine-tuning baseline.</li>
-            <li>Offline RL experiments with IQL and AWAC on the reward-labelled demonstrations.</li>
-            <li>Warm-starting SAC from the behaviour-cloning policy, and fixes to its entropy settings.</li>
-            <li>Reward fixes, long training runs (including the best committed run and a 1M-step run), and collision forensics.</li>
+            <li>Fixed a runaway SAC entropy temperature (a hard ceiling on alpha, bounded log-std, a reachable entropy target) and added a headway penalty. The best committed run used exactly these settings.</li>
+            <li>Wrote the weight transfer that initialises the SAC actor from the behaviour-cloning policy, and saved the replay buffer in every checkpoint to stop forgetting on resume.</li>
+            <li>Found the most important bug in the project: the distance inputs were fed in a different order while driving than in the training data, so the policy read a car on the left as a car behind.</li>
+            <li>Built a collision classifier (at fault, rear-ended, side contact) that showed most remaining crashes were off-road or static.</li>
+            <li>Explored PPO with a behaviour-cloning loss and offline RL with IQL and AWAC early on. These did not produce the final results.</li>
           </ul>
         </section>
 

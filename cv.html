@@ -91,34 +91,34 @@
       <div class="entry">
         <time>2026 – present</time>
         <div>
-          <h3>Vision-Language Survival Prediction from Whole-Slide Images</h3>
+          <h3>Report-Guided Survival Prediction from Whole-Slide Images</h3>
           <p class="where">Research Assistant, University of Tehran · Supervisor: <a href="https://scholar.google.com/citations?user=SmL7-6YAAAAJ&amp;hl=en" target="_blank" rel="noopener">Dr. B. Moshiri</a></p>
-          <p>Using information from clinical reports to guide vision-language models that predict cancer survival from whole-slide pathology images.</p>
+          <ul class="bul"><li>Built an LLM pipeline that extracts concepts from pathology reports, ties every value to a quote and keeps only concepts found in 2 of 3 runs. Ran it on 759 TCGA reports, and 99.8% of 18,113 bladder findings matched the report verbatim.</li><li>Used these concepts to guide a vision-language survival model (VLSA, CONCH) on TCGA-BLCA (327 patients). The C-index gain over stage and age (+0.027) held in all 10 re-partitions, but patient-level intervals included zero.</li><li>Found that the public checkpoint had been trained on 258 of our 327 patients, moved to TITAN slide embeddings (+0.035 over stage and age), and co-designed a pre-registered replication on five more TCGA cohorts.</li></ul>
         </div>
       </div>
       <div class="entry">
         <time>2025 – present</time>
         <div>
-          <h3>Stream-Sediment Geochemistry: Label-Free Anomaly Detection and Survey Artefacts</h3>
+          <h3>Machine Learning for Stream-Sediment Geochemistry of Iran</h3>
           <p class="where">Research Assistant, University of Tehran · Supervisor: <a href="https://scholar.google.com/citations?user=1IdcoLMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Dr. B. Bahrak</a></p>
-          <p>Label-free anomaly detection with a synthetic ground-truth benchmark on a pilot sheet, then Iran's national stream-sediment database: separating real signal from survey artefacts at map-sheet edges. First paper in preparation.</p>
+          <ul class="bul"><li>Built a label-free anomaly detection workflow on 911 samples (44 elements) with a synthetic-injection benchmark. My residual score recovered 54–69% of planted anomalies, against 50–54% for robust Mahalanobis and 37–53% for Isolation Forest.</li><li>Tested 342 map-sheet boundaries in Iran's national database (180,433 samples) against placebo lines inside sheets. Survey artefacts were significant at 84% of boundaries, and levelling cut sheet-clustered anomalies from 58% to 23% of elements.</li><li>Showed that random splits overstate how well unmeasured elements can be predicted, with completion R² falling from 0.60 to 0.18 under leave-sheets-out validation.</li></ul>
         </div>
       </div>
       <div class="entry">
         <time>2025 – 2026</time>
         <div>
-          <h3>Imitation and Offline-to-Online Reinforcement Learning for Driving (UT-Car)</h3>
+          <h3>Reinforcement Learning for Autonomous Driving in CARLA (UT-Car)</h3>
           <p class="where">Research Assistant, team project · Supervisor: <a href="https://scholar.google.com/citations?user=z7UNzUoAAAAJ&amp;hl=en" target="_blank" rel="noopener">Dr. M. Modarressi</a> · <a href="https://github.com/ArianFiroozi/Carla-Integration-Modules" target="_blank" rel="noopener">team code</a></p>
-          <p>Driving agents in CARLA trained with behaviour cloning, offline RL (IQL, AWAC) and online fine-tuning (SAC, PPO).</p>
+          <ul class="bul"><li>Fine-tuned a behaviour-cloning driving policy with SAC in 30-car traffic. I fixed a runaway entropy temperature and added a headway penalty, and the resulting run completed 13 of 30 episodes, against 0 of 20 for BC alone.</li><li>Wrote the BC-to-SAC weight transfer, found a bug that swapped distance inputs between training and driving, and built a collision classifier showing that most remaining crashes were off-road.</li></ul>
           <p class="inline-links no-print"><a href="projects/carla-rl.html">project page and video →</a></p>
         </div>
       </div>
       <div class="entry">
         <time>Summer 2026</time>
         <div>
-          <h3>Scalable and Robust Semantic Forwarding in Named Data Networking</h3>
+          <h3>Gossip-Scaled Semantic Forwarding in Named Data Networking</h3>
           <p class="where">Research Assistant, University of Tehran · Supervisor: <a href="https://scholar.google.com/citations?user=9atgLLMAAAAJ" target="_blank" rel="noopener">M. R. Shakournia</a></p>
-          <p>A gossip protocol for sharing semantic resolutions between routers, and a reputation mechanism against poisoned information. Accepted as a poster at IEEE IST 2026 (second author).</p>
+          <ul class="bul"><li>Co-developed gossip sharing of producer-verified semantic name matches, so routers stop re-running a MiniLM encoder. This cut encoder inferences by 27.7% at 16 edge routers.</li><li>Built a Wilson-bound peer reputation against poisoned mappings. With half the routers compromised it recovered 84% of the lost satisfaction, at no cost without an attack.</li></ul>
           <p class="inline-links no-print"><a href="projects/gs-ndn.html">project page →</a><a href="papers/IST2026_GS-NDN.pdf" target="_blank" rel="noopener">paper PDF</a><a href="https://github.com/mahdiyari15/distributed-systems-projects/tree/main/Final_Project" target="_blank" rel="noopener">code</a></p>
         </div>
       </div>
@@ -131,7 +131,7 @@
           <div class="pub-top"><span class="badge b-acc">accepted</span><span class="year">2026</span></div>
           <h3>Gossip-Scaled Semantic Forwarding in Named Data Networking</h3>
           <p class="authors">S. Taghizadeh, <b>M. Yaribaran</b>, M. R. Shakournia, P. Jamshidi, S. Rahmani</p>
-          <p class="venue"><a href="https://ist.itrc.ac.ir/2026/en" target="_blank" rel="noopener">12th International Symposium on Telecommunications (IEEE IST 2026)</a>, poster presentation</p>
+          <p class="venue"><a href="https://ist.itrc.ac.ir/2026/en" target="_blank" rel="noopener">12th International Symposium on Telecommunication (IEEE IST 2026)</a>, poster presentation</p>
           <ul class="pub-links no-print">
             <li><a class="primary" href="papers/IST2026_GS-NDN.pdf" target="_blank" rel="noopener">Paper PDF</a></li>
             <li><a href="papers/IST2026_GS-NDN_poster.pdf" target="_blank" rel="noopener">Poster</a></li>
